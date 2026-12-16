@@ -15,20 +15,11 @@ A Windows-first, self-hosted MCP server for authorized local AI-agent workflows.
 
 ### One-run Windows installer
 
-Download INSTALL-RADLINA.ps1, open a standard PowerShell window, then run:
-
-~~~powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-& "$env:USERPROFILE\Downloads\INSTALL-RADLINA.ps1"
-~~~
+Download INSTALL-RADLINA.cmd and double-click it. The launcher fetches the PowerShell installer from a pinned GitHub revision and runs it with a process-only execution-policy bypass. Do not run it as Administrator; approve any UAC prompt yourself. For source review or manual execution, download INSTALL-RADLINA.ps1 separately.
 
 The installer requires Microsoft winget (App Installer). It installs Git and ripgrep if missing, installs the Tailscale Windows client by default, downloads Node.js 24.20.0 as a checksum-verified per-user portable runtime, clones/updates only a clean checkout of this repository, runs dependency installation/build/typecheck/tests, and creates config/local.json only if absent. It writes %USERPROFILE%\radlina-community-install.log. See the assistant guide for details, failure recovery and security boundaries.
 
-To skip the Windows Tailscale client installation:
-
-~~~powershell
-& "$env:USERPROFILE\Downloads\INSTALL-RADLINA.ps1" -SkipTailscale
-~~~
+The double-click launcher installs the Windows Tailscale client by default. Advanced users who want to skip it can download INSTALL-RADLINA.ps1 and run it manually with -SkipTailscale.
 
 ## Important: ChatGPT and Tailscale are separate layers
 
