@@ -13,7 +13,7 @@ echo.
 if "%RESULT%"=="0" (
   echo Installer finished. Review the PASS / BLOCKED summary above.
 ) else (
-  echo Installer stopped with an error. Review the log at %%USERPROFILE%%\radlina-community-install.log
+  echo Installer stopped with an error. Review the log at %USERPROFILE%\radlina-community-install.log
 )
 echo.
 pause
