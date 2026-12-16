@@ -4,6 +4,10 @@ A Windows-first, self-hosted MCP server for authorized local AI-agent workflows.
 
 **Status:** pre-release candidate. Not a security sandbox, not multi-tenant, and not recommended for Internet exposure. Do not run as an administrator or as a service account. Local configuration is owned by the user.
 
+## Guided installation with ChatGPT
+
+Open [CHATGPT_INSTALL_ASSISTANT.md](CHATGPT_INSTALL_ASSISTANT.md), attach it to a new ChatGPT conversation or paste its text, and ask ChatGPT to guide you through the installation. It includes GitHub and Tailscale plugin discovery, Windows prerequisites, and the custom ChatGPT plugin setup. The guide explicitly identifies the currently unverified Community remote-connection steps.
+
 ## Important: connecting ChatGPT and Tailscale
 
 The quick start below starts the Community server locally; **it does not by itself connect ChatGPT**. Node.js, npm and ripgrep are required for local operation. For a Tailscale-based deployment, install and sign in to [Tailscale for Windows](https://tailscale.com/download/windows) as well. Tailscale is one possible networking choice, not a dependency for every local MCP client.
