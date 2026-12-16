@@ -6,6 +6,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $RepoUrl = 'https://github.com/rezanory/radlina-remote-mcp-community.git'
 $NodeVersion = '24.20.0'
 $WorkDir = Join-Path $env:TEMP ('radlina-community-install-' + [guid]::NewGuid().ToString('N'))
