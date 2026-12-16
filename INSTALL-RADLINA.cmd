@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "INSTALLER=%TEMP%\RadlinaCommunityInstaller.ps1"
-set "INSTALLER_URL=https://raw.githubusercontent.com/rezanory/radlina-remote-mcp-community/50e73533b797b0e3a3d60a829c9ac62ff5c3ea57/INSTALL-RADLINA.ps1"
+set "INSTALLER_URL=https://raw.githubusercontent.com/rezanory/radlina-remote-mcp-community/9181863bef3b6d43ef469971c65827d8a1542a27/INSTALL-RADLINA.ps1"
 
 echo Radlina Remote MCP Community installer
 echo Downloading the reviewed installer from the pinned GitHub revision...
