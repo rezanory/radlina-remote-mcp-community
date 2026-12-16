@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=process.cwd();
+const rg=process.argv[2];
+if(process.platform!=='win32'||!rg||!path.win32.isAbsolute(rg)||!fs.statSync(rg).isFile())throw Error('Provide an absolute path to a trusted ripgrep executable on Windows.');
+const config=path.join(root,'config','local.json');
+if(fs.existsSync(config))throw Error('Config already exists; refusing overwrite.');
+for(const dir of ['workspace','.state','.state/audit','config'])fs.mkdirSync(path.join(root,dir),{recursive:true});
+const port= Number(process.argv[3]||17337);
+const local='http://127.0.0.1:'+port;
+const data={server:{host:'127.0.0.1',port,publicUrl:local,allowedHosts:['127.0.0.1','localhost'],allowedOrigins:[]},auth:{mode:'internal',allowedRedirectHosts:['127.0.0.1','localhost','chatgpt.com','openai.com']},policy:{defaultProfile:'community'},dependencies:{ripgrepExecutable:rg},profiles:{community:{roots:[path.join(root,'workspace')],commands:[],allowShell:false,allowTrash:false,envAllowlist:[]}},storage:{directory:path.join(root,'.state')},audit:{directory:path.join(root,'.state','audit'),rotateBytes:5242880}};
+fs.writeFileSync(config,JSON.stringify(data,null,2),{flag:'wx'});
+console.log('Created local configuration. No remote ingress or executable permission enabled.');

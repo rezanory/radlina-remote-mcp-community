@@ -1,0 +1,55 @@
+{
+  "name": "radlina-remote-mcp-community",
+  "version": "2.0.0-alpha.2-community.1",
+  "private": true,
+  "description": "Self-hosted MCP for scoped local AI agent workflows",
+  "type": "module",
+  "engines": {
+    "node": ">=24.20.0 <25"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node --enable-source-maps dist/src/index.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:security": "vitest run tests/security",
+    "test:resilience": "vitest run tests/resilience",
+    "control": "node --enable-source-maps dist/src/cli/control.js",
+    "diagnose": "node --enable-source-maps dist/src/cli/diagnose.js",
+    "audit:verify": "node --enable-source-maps dist/src/cli/control.js verify-audit",
+    "security:audit": "npm audit --audit-level=high",
+    "sbom": "npm sbom --sbom-format=cyclonedx > sbom.cdx.json",
+    "setup": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/express": "2.0.2",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.5.0",
+    "express": "5.2.1",
+    "helmet": "8.3.0",
+    "jose": "6.2.12",
+    "yaml": "2.9.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/inspector": "2.13.0",
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.1",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "prettier": "3.9.6",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  },
+  "license": "Apache-2.0"
+}
