@@ -50,9 +50,11 @@ The custom connection can be created only after the project has a verified HTTPS
 
 ### Run the installer
 
-1. Download INSTALL-RADLINA.ps1 from this repository into your Downloads folder.
-2. Open a normal PowerShell window (not “Run as administrator”).
-3. Run the following, adjusting the path if you saved the file elsewhere:
+1. Download INSTALL-RADLINA.cmd from this repository.
+2. Double-click INSTALL-RADLINA.cmd. It downloads the PowerShell installer from a pinned GitHub revision and runs it in a temporary process-scoped execution-policy bypass. Approve any Windows UAC prompt yourself.
+3. Do not run it as Administrator. Review the displayed PASS / FAILED / BLOCKED summary and the log at %USERPROFILE%\radlina-community-install.log.
+
+If you prefer to inspect the PowerShell source before running it, download INSTALL-RADLINA.ps1 and run it manually from a normal PowerShell window:
 
 ~~~powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
@@ -75,11 +77,7 @@ The execution-policy change applies only to that PowerShell process; it does not
 
 If the script stops, read the first FAILED stage and the log. Correct that issue and rerun; it is designed to preserve an existing checkout and configuration. If winget is missing, install/update Microsoft's App Installer, then rerun.
 
-To skip installation of the Tailscale Windows client:
-
-~~~powershell
-& "$env:USERPROFILE\Downloads\INSTALL-RADLINA.ps1" -SkipTailscale
-~~~
+To skip installation of the Tailscale Windows client, use the manual PowerShell invocation with -SkipTailscale. The double-click launcher uses the default full installation.
 
 The ChatGPT Tailscale integration and Windows Tailscale client are separate. After installation, open Tailscale and complete sign-in/device approval yourself. Do not enable Funnel or public ingress as an installation shortcut.
 
