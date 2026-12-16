@@ -10,6 +10,23 @@ The quick start below starts the Community server locally; **it does not by itse
 
 **Community-to-ChatGPT remote access is not yet verified end-to-end.** This alpha release is configured for loopback only and must not be assumed to have the same capabilities or network configuration as Radlina Remote Full MCP V2. A complete, independently tested setup guide is pending.
 
+### Create and install the Radlina plugin in ChatGPT
+
+**You must create and install your own custom connection in ChatGPT.** Installing Node.js, Tailscale, or this repository does not install a ChatGPT plugin, and this repository is not a one-click listing in the ChatGPT plugin directory. Use ChatGPT on the web with an account/workspace that permits custom MCP connections. OpenAI's current help describes availability and admin requirements for Business and Enterprise/Edu; availability for individual accounts may differ. See [OpenAI's instructions](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+
+**Prerequisite:** Keep the Windows server running and first set up and verify a secure network path that ChatGPT can reach. The default `http://127.0.0.1:17337/mcp` is local to the PC and cannot be entered as a remote ChatGPT endpoint. This Community alpha has **not** yet been verified end-to-end with ChatGPT or Secure MCP Tunnel. Do not expose it publicly based solely on these instructions.
+
+1. On the web, open ChatGPT and navigate to **Plugins**. Select **+**, then **Add custom MCP server**.
+2. Enter a recognizable name, such as **Radlina Remote MCP Community**. Add a description if you wish.
+3. Under **Connection**, enter your tested HTTPS MCP server URL ending in `/mcp`, or select a supported Secure MCP Tunnel if applicable. An HTTPS address alone is not sufficient: server issuer, host and authorization settings must match the chosen connection. Tunnel compatibility with this Community release remains unverified.
+4. Configure **OAuth**. Follow the authorization prompts. If the Radlina authorization page shows a local approval command, open a second PowerShell window in the repository directory, run the exact displayed `npm run control -- approve ...` command, and refresh the authorization page. Approve only a recognized client and its intended permissions.
+5. Review the risk warning and requested tools. If appropriate, select **I understand and want to continue**, then **Create as a plugin**. Tool discovery and authorization may happen during this flow; follow the current on-screen instructions.
+6. Find the resulting plugin in your personal plugins or applicable workspace and select **Install plugin**. If prompted, finish connecting. Creating the plugin and installing it are separate steps.
+7. Start a new chat, type `@`, and select **Radlina Remote MCP Community**. First ask it to list a harmless file in the configured workspace. Confirm the named plugin/tool was actually called. Write operations and explicitly allowlisted commands should only be tested after reviewing their permissions and prompts.
+8. If you cannot add a custom server, check account/workspace eligibility and permissions; organization administrators may control them. If tools do not appear, revisit the plugin details and refresh its tool list after correcting connection or authorization errors.
+
+OpenAI states that *adding* a custom MCP connection is web-only. The Community mobile-use workflow is unverified; adding Tailscale to a phone or simply leaving a browser open does not by itself prove the ChatGPT service can reach the PC. Your PC and necessary server/network services must remain running for a remote session.
+
 ### How the pieces fit together
 
 1. Install Node.js 24.20.x and ripgrep on Windows; clone or download this repository. Open PowerShell as a standard user and run the local quick start below, replacing the example ripgrep path with your actual `rg.exe` path.
