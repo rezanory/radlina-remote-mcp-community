@@ -4,6 +4,23 @@ A Windows-first, self-hosted MCP server for authorized local AI-agent workflows.
 
 **Status:** pre-release candidate. Not a security sandbox, not multi-tenant, and not recommended for Internet exposure. Do not run as an administrator or as a service account. Local configuration is owned by the user.
 
+## Important: connecting ChatGPT and Tailscale
+
+The quick start below starts the Community server locally; **it does not by itself connect ChatGPT**. Node.js, npm and ripgrep are required for local operation. For a Tailscale-based deployment, install and sign in to [Tailscale for Windows](https://tailscale.com/download/windows) as well. Tailscale is one possible networking choice, not a dependency for every local MCP client.
+
+**Community-to-ChatGPT remote access is not yet verified end-to-end.** This alpha release is configured for loopback only and must not be assumed to have the same capabilities or network configuration as Radlina Remote Full MCP V2. A complete, independently tested setup guide is pending.
+
+### How the pieces fit together
+
+1. Install Node.js 24.20.x and ripgrep on Windows; clone or download this repository. Open PowerShell as a standard user and run the local quick start below, replacing the example ripgrep path with your actual `rg.exe` path.
+2. For a Tailscale-based setup, install Tailscale, sign in, and verify that the Windows device is connected. [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) serves the tailnet only. A tailnet-only address is not generally reachable by ChatGPT's remote service. [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel) publishes a service to the internet; it is **not enabled by this project** and should not be turned on without an appropriate security review.
+3. A reachable HTTPS MCP endpoint and matching OAuth issuer, allowed host and redirect settings are required for remote connection. The generated `config/local.json` uses a loopback URL and does not configure these. Do not copy the Full edition's private address or credentials into the repository. Do not expose this alpha server publicly based only on these notes.
+4. After a secure, compatible endpoint has been configured and tested, in ChatGPT on the web open **Plugins → + → Add custom MCP server**, enter the HTTPS URL ending in `/mcp`, select OAuth, review the warning, create and install the plugin. Availability depends on account and workspace policies. Follow [OpenAI's current guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+5. The authorization screen asks for local approval. In another terminal in the project directory, run the exact `npm run control -- approve ...` command shown on that screen, then refresh it. Only approve a client and permissions you recognize.
+6. In a new conversation select the plugin with `@` and begin with a read-only request against the configured workspace. Writing and command execution require explicit authorization; executables are denied by default. Stop and investigate if connection, authentication or tool discovery fails.
+
+A mobile ChatGPT conversation can use an available connected plugin, but the Community remote-to-ChatGPT path and mobile workflow have not been independently demonstrated in this release. The computer must be on and its required services running. The Full edition's mobile workflow is a separate installation and is not proof of Community compatibility.
+
 ## Quick start (Windows)
 
 Prerequisites: Node.js 24.20.x and ripgrep from their official distributions. Use a standard, non-administrative Windows account. Open PowerShell in this repository.
