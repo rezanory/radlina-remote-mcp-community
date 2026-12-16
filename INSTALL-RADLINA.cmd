@@ -1,0 +1,20 @@
+@echo off
+setlocal
+set "INSTALLER=%TEMP%\RadlinaCommunityInstaller.ps1"
+set "INSTALLER_URL=https://raw.githubusercontent.com/rezanory/radlina-remote-mcp-community/50e73533b797b0e3a3d60a829c9ac62ff5c3ea57/INSTALL-RADLINA.ps1"
+
+echo Radlina Remote MCP Community installer
+echo Downloading the reviewed installer from the pinned GitHub revision...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "try { Invoke-WebRequest -UseBasicParsing -Uri '%INSTALLER_URL%' -OutFile '%INSTALLER%'; & '%INSTALLER%'; if (-not $?) { exit 1 }; exit 0 } catch { Write-Error $_; exit 1 }"
+set "RESULT=%ERRORLEVEL%"
+
+if exist "%INSTALLER%" del "%INSTALLER%" >nul 2>&1
+echo.
+if "%RESULT%"=="0" (
+  echo Installer finished. Review the PASS / BLOCKED summary above.
+) else (
+  echo Installer stopped with an error. Review the log at %%USERPROFILE%%\radlina-community-install.log
+)
+echo.
+pause
+exit /b %RESULT%
