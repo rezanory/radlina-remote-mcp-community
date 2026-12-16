@@ -111,10 +111,15 @@ try {
             Invoke-WingetInstall 'Tailscale.Tailscale'
             $tailscale = Get-Command tailscale.exe -ErrorAction SilentlyContinue
         }
-        if ($tailscale) {
-            Add-Result 'Tailscale Windows' 'PASS' 'Client installed. Sign-in/device approval remains a user action.'
+        $tailscalePaths = @()
+        if ($tailscale) { $tailscalePaths += $tailscale.Source }
+        $tailscalePaths += (Join-Path $env:ProgramFiles 'Tailscale IPN\tailscale.exe')
+        $tailscalePaths += (Join-Path $env:ProgramFiles 'Tailscale\tailscale.exe')
+        $tailscaleExe = $tailscalePaths | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+        if ($tailscaleExe) {
+            Add-Result 'Tailscale Windows' 'PASS' "Client installed at $tailscaleExe. Sign-in/device approval remains a user action."
         } else {
-            Add-Result 'Tailscale Windows' 'BLOCKED' 'Installer ran, but tailscale.exe was not found on PATH. Verify installation in Windows, then rerun.'
+            Add-Result 'Tailscale Windows' 'BLOCKED' 'Installer ran, but tailscale.exe was not found in known install paths or PATH. Verify installation in Windows, then rerun.'
         }
     } else {
         Add-Result 'Tailscale Windows' 'SKIPPED' 'Skipped by -SkipTailscale.'
