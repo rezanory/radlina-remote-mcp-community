@@ -5,7 +5,7 @@ set "INSTALLER_URL=https://raw.githubusercontent.com/rezanory/radlina-remote-mcp
 
 echo Radlina Remote MCP Community installer
 echo Downloading the reviewed installer from the pinned GitHub revision...
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "try { Invoke-WebRequest -UseBasicParsing -Uri '%INSTALLER_URL%' -OutFile '%INSTALLER%'; & '%INSTALLER%'; if (-not $?) { exit 1 }; exit 0 } catch { Write-Error $_; exit 1 }"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -UseBasicParsing -Uri '%INSTALLER_URL%' -OutFile '%INSTALLER%'; & '%INSTALLER%'; if (-not $?) { exit 1 }; exit 0 } catch { Write-Error $_; exit 1 }"
 set "RESULT=%ERRORLEVEL%"
 
 if exist "%INSTALLER%" del "%INSTALLER%" >nul 2>&1
