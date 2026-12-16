@@ -25,7 +25,7 @@ This guide is for a **Windows user and their ChatGPT assistant**. Open a new Cha
 ## 2. Find the Tailscale plugin in ChatGPT
 
 1. In **Plugins**, search for **Tailscale**. If an official, appropriate integration is available for your account, inspect its publisher, requested permissions, and supported capabilities; install/connect it only if you choose to. Complete any sign-in yourself.
-2. Ask the assistant to list the plugin's actual available tools and determine whether they help this installation. The public plugin directory search used when writing this guide did not return a Tailscale result; availability or naming may differ. If no suitable plugin appears, report that and continue the Windows installation below.
+2. Ask the assistant to list the plugin's actual available tools and determine whether they help this installation. The ChatGPT Plugins interface has been observed listing **Tailscale**, described as “Securely connect your devices”. Search for Tailscale in Plugins, open its listing, and follow the displayed Install/Connect flow. Availability and permissions can differ by account and workspace. If it is not shown, report that and continue the Windows installation below.
 3. Connecting a Tailscale integration to ChatGPT does **not** automatically install the Windows Tailscale client, join the PC to a tailnet, expose the Radlina server, or prove that ChatGPT can reach it. Those are separate steps.
 
 ## 3. Obtain the project on Windows
